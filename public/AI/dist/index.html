@@ -33,18 +33,18 @@
 <body class="bg-[#001a00] ">
 
     <nav class=" p-4 mb-10 mt-5">
-        <div class="flex flex-col md:flex-row justify-center items-center  ">
 
-            <!-- Logo always centered -->
-            <div class="absolute left-1/2 transform -translate-y-2 -translate-x-1/2 mt-10 " >
-                <a href="#">
-                    <img src="logo.png" class="w-21 max-h-20" alt="Logo">
-                </a>
-            </div>
-        </div>
 
+        <div class="flex flex-row justify-start items-center relative">
+    <!-- Logo centered on small screens, left-aligned on larger screens -->
+    <div class="absolute left-1/2  transform -translate-y-2 -translate-x-1/2  mt-9 md:transform md:-translate-x-2 md:left-0 md:ml-2">
+        <a href="#">
+            <img src="logo.png" class="w-21 max-h-20" alt="Logo">
+        </a>
+    </div>
+</div>
             <!-- Desktop menu links (always visible) -->
-            <div class="hidden md:flex space-x-8  ml-420 mr-2 justify-center  text-2xl" id="about">
+            <div class="hidden md:flex space-x-8   mr-2 justify-end  text-1xl" id="about">
                 <a href="#about" class="text-white hover:text-lime-400">About</a>
                 <a href="#services" class="text-white hover:text-lime-400">Services</a>
                 <a href="#contact" class="text-white hover:text-lime-400">Contact</a>
@@ -95,7 +95,7 @@
   <h3 class="text-center text-2xl mb-8 inline-block w-full">
     <span class="border-b-2 border-[#9eff00] pb-2 text-white ">Share your opinion</span>
   </h3>
-  <form class="space-y-6 ml-auto mr-auto text-white items-center justify-center max-w-4xl" method="post">
+  <form class="space-y-6 ml-auto p-2 mr-auto text-white items-center justify-center max-w-4xl   " method="post">
     <div class="w-full">
       <label class="block mb-2 text-lg">Name</label>
       <input
