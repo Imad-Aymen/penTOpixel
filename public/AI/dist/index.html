@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="icon" type="image/x-icon" href="/penTOpixel/public/AI/dist/logo.png">
+
     <link rel="stylesheet" href="output.css">
     <style>
         .island-moments-regular {
@@ -31,6 +34,7 @@
     </style>
 </head>
 <body class="bg-[#001a00] ">
+ 
 
     <nav class=" p-4 mb-10 mt-5">
 
@@ -76,29 +80,24 @@
         <h1 class="text-3xl mb-2">Welcome to</h1>
         <h2 class="text-6xl font-serif mb-8" id="services">Pen TO Pixel</h2>
         <button class="bg-lime-400  text-black px-8 py-3 rounded-full font-bold hover:bg-transparent hover:border-2 hover:border-lime-400 hover:text-white ">
-          <a href="/public/index.html" class="p-4 ">Get Started</a>
+          <a href="/penTOpixel/public/AI/model/index.html" class="p-4 ">Get Started</a>
             
         </button>
     </div>
-
-
-
-
-
-       
-            <span class="block text-4xl island-moments-regular  text-center font-extralight text-white mt-24">"Pen to Pixel"</span>
+ <span class="block text-4xl island-moments-regular  text-center font-extralight text-white mt-24">"Pen to Pixel"</span>
             <p class=" text-white cherry-swash-regular text-2xl w-50 h-70   ml-auto mr-auto p-5  text-center  flex justify-center align-middle flex-col  max-w-4xl">is an innotive real-time tool designed to instantly convert handwritten text into digital format. leveraging advenced artificial intelligence(AI) and deep learning technologies, this tool analyzes and interepts handwritten characters and words as they are written <span class=" cherry-swash-regular text-4xl text-blue-400">Elininating the need for scanning or post-processing. </span> </p>
         </div>
-        
-        
        <div class="mb-16 mt-3 " id="contact">
   <h3 class="text-center text-2xl mb-8 inline-block w-full">
     <span class="border-b-2 border-[#9eff00] pb-2 text-white ">Share your opinion</span>
   </h3>
-  <form class="space-y-6 ml-auto p-2 mr-auto text-white items-center justify-center max-w-4xl   " method="post">
+
+  <form   class="space-y-6 ml-auto p-2 mr-auto text-white items-center justify-center max-w-4xl" 
+   method="post" action="" name="contact-form">
     <div class="w-full">
       <label class="block mb-2 text-lg">Name</label>
       <input
+        name="your-name"
         type="text"
         class="w-full  ml-auto mr-auto bg-black/30 border border-gray-700 rounded-lg p-3 focus:border-[#9eff00] focus:outline-none"
       />
@@ -106,6 +105,7 @@
     <div class="w-full">
       <label class="block mb-2 text-lg">Email Address</label>
       <input
+      name="your-email"
         type="email"
         class="w-full  bg-black/30 border border-gray-700 rounded-lg p-3 focus:border-[#9eff00] focus:outline-none"
       />
@@ -113,35 +113,21 @@
     <div class="w-full">
       <label class="block mb-2 text-lg">Message</label>
       <textarea
+        name="your-msg"
         class="w-full  bg-black/30 border border-gray-700 rounded-lg p-3 focus:border-[#9eff00] focus:outline-none"
       ></textarea>
     </div>
-    <button
+    <input
+      id="submit"
+      value="Send Feedback"
       type="submit"
       class="bg-[#9eff00] text-black px-8 py-3 rounded-full font-bold hover:bg-transparent hover:border-2 hover:border-lime-400 hover:text-white flex items-center gap-2 mx-auto"
     >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8m-4-4l4 4-4 4" />
-      </svg>
-      Send Feedback
-    </button>
+    </input>
   </form>
 </div>
-
 </body>
-
-
-
-
-
-
-
-
-
-
-
-        
-        <script>
+<script>
 const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
 
@@ -156,14 +142,20 @@ const menuToggle = document.getElementById('menu-toggle');
                 mobileMenu.style.display = 'none'; // Hide the menu
             }
         });
-    
 
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxGzJq06VxqJP6q7u_zHtfrFKVmzEh_jFFOrDeara_p0h3DvW3zW_V813Me5QwNsOwBJQ/exec'
 
+const form = document.forms['contact-form']
 
+form.addEventListener('submit', e => {
+  
+  e.preventDefault()
+  
+  fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+  .then(response => alert("Thank you! Form is submitted" ))
+  .then(() => { window.location.reload(); })
+  .catch(error => console.error('Error!', error.message))
+})
+</script>
 
-
-    
-    </script>
-    
-</body>
 </html>

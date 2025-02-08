@@ -147,22 +147,40 @@ const updatePredictions = async () => {
   }
 };
 
+const getCanvasCoordinates = (event) => {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+
+  let clientX, clientY;
+
+  if (event.touches) {
+    clientX = event.touches[0].clientX;
+    clientY = event.touches[0].clientY;
+  } else {
+    clientX = event.clientX;
+    clientY = event.clientY;
+  }
+
+  return {
+    x: (clientX - rect.left) * scaleX,
+    y: (clientY - rect.top) * scaleY,
+  };
+};
+
 const handleMouseDown = (event) => {
   isMouseDown = true;
-  lastX = event.offsetX / CANVAS_SCALE;
-  lastY = event.offsetY / CANVAS_SCALE;
+  const { x, y } = getCanvasCoordinates(event);
+  lastX = x;
+  lastY = y;
 };
 
 const handleMouseMove = (event) => {
   if (!isMouseDown) return;
-  drawLine(
-    lastX,
-    lastY,
-    event.offsetX / CANVAS_SCALE,
-    event.offsetY / CANVAS_SCALE
-  );
-  lastX = event.offsetX / CANVAS_SCALE;
-  lastY = event.offsetY / CANVAS_SCALE;
+  const { x, y } = getCanvasCoordinates(event);
+  drawLine(lastX, lastY, x, y);
+  lastX = x;
+  lastY = y;
 };
 
 const handleMouseUp = () => {
@@ -176,10 +194,31 @@ const handleMouseOut = (event) => {
   }
 };
 
+const handleTouchStart = (event) => {
+  event.preventDefault();
+  handleMouseDown(event.touches[0]);
+};
+
+const handleTouchMove = (event) => {
+  event.preventDefault();
+  handleMouseMove(event.touches[0]);
+};
+
+const handleTouchEnd = (event) => {
+  event.preventDefault();
+  handleMouseUp();
+};
+
 setupCanvas();
 
 canvas.addEventListener("mousedown", handleMouseDown);
 canvas.addEventListener("mousemove", handleMouseMove);
 document.addEventListener("mouseup", handleMouseUp);
 document.addEventListener("mouseout", handleMouseOut);
+
+canvas.addEventListener("touchstart", handleTouchStart, { passive: false });
+canvas.addEventListener("touchmove", handleTouchMove, { passive: false });
+canvas.addEventListener("touchend", handleTouchEnd);
+
 clearButton.addEventListener("click", clearCanvas);
+
